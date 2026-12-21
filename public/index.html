@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurora Studio | Peluquería & Estilismo</title>
+    <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+    <!-- Diseño de burbujas del background  -->
+    <div class="aurora-bg">
+        <div class="aurora-burbuja burbuja-1"></div>
+        <div class="aurora-burbuja burbuja-2"></div>
+        <div class="aurora-burbuja burbuja-3"></div>
+    </div>
+
+    <header class="contenedor">
+        <nav class="tarjeta-vidriada">
+            <a href="/" class="logo">✦ Aurora Studio</a>
+            <div id="navAcciones" class="nav-acciones"> 
+                <button class="btn btn-outline" popovertarget="studioInfoPopover">📍 Info</button>               
+                <button class="btn btn-primario" id="abrirBotonAutenticacion">Ingresar / Registrarse</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Fuera del flujo normal/ Relacionado con el popover -->
+    <div id="studioInfoPopover" popover class="tarjeta-vidriada info-popover">
+        <strong>Aurora Studio</strong>
+        <p>📍 AV. San Martín 125, Córdoba</p>
+        <p>🕒 Mar–Vie 09:00–20:00 </p>
+        <p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Sábados 09:00–18:00</p>
+        <a href="https://wa.me/5493515550194" target="_blank" class="btn btn-primario" style="width: 100%; justify-content: center; margin-top: 0.5rem;">
+            Escribir por WhatsApp
+        </a>
+    </div>
+
+    <!-- fin popover detalle -->
+    <main class="contenedor">
+
+        <!-- Presentación de la Peluquería -->
+        <section id="hero" class="tarjeta-vidriada">
+        <h1>Tu estilo, iluminado con precisión</h1>
+        <p>
+            En <strong>Aurora Studio</strong> combinamos técnicas contemporáneas de corte, colorimetría avanzada y cuidado capilar personalizado con nuestras especialistas.
+        </p>
+        <div class="galeria-presentacion">
+            <div class="caja-imagen">
+                <img src="https://res.cloudinary.com/mmbpilyu/image/upload/v1796491164/general.jpg" alt="Salón principal" />
+            </div>
+            <div class="caja-imagen">
+                <img src="https://res.cloudinary.com/mmbpilyu/image/upload/v1796490203/brushing.avif" alt="Peinados" />
+            </div>
+            <div class="caja-imagen">
+                <img src="https://res.cloudinary.com/mmbpilyu/image/upload/v1796490212/secado-brushing.avif" alt="Estilismo profesional" />
+            </div>
+        </div>
+        </section>
+        <div  class="grid-principal ">
+            <section id="servicios">
+                <h2 style="margin-bottom: 1rem;">Servicios y Lista de Precios</h2>
+                <div class="grid-servicios" id="contenedorServicios">
+                    <!-- provisorio / data que vendrá desde la base de datos -->
+                    <article class="tarjeta-vidriada tarjeta-servicio">
+                        <div>
+                            <img src="https://res.cloudinary.com/mmbpilyu/image/upload/v1796490193/corte.avif" alt="corte" />
+                            <h3>Corte Estilizado</h3>
+                            <p style="font-size: 0.84rem; color: var(--texto-atenuado); margin-top: 0.3rem;">Asesoramiento de imagen, corte personalizado y terminación.</p>
+                        </div>
+                        <div>
+                        <div class="servicio-info">
+                            <span class="etiqueta etiqueta-tiempo">⏱ 30 min (1 mód.)</span>
+                            <span class="etiqueta etiqueta-precio">$15.000</span>
+                            </div>
+                            <button class="btn btn-outline" style="width: 100%; justify-content: center;" data-add="1">
+                            + Agregar a mi lista
+                            </button>
+                        </div>
+                    </article>
+                    <article class="tarjeta-vidriada tarjeta-servicio">
+                        <div>
+                            <img src="https://res.cloudinary.com/mmbpilyu/image/upload/v1796490193/corte.avif" alt="corte" />
+                            <h3>Corte Estilizado</h3>
+                            <p style="font-size: 0.84rem; color: var(--texto-atenuado); margin-top: 0.3rem;">Asesoramiento de imagen, corte personalizado y terminación.</p>
+                        </div>
+                        <div>
+                        <div class="servicio-info">
+                            <span class="etiqueta etiqueta-tiempo">⏱ 30 min (1 mód.)</span>
+                            <span class="etiqueta etiqueta-precio">$15.000</span>
+                            </div>
+                            <button class="btn btn-outline" style="width: 100%; justify-content: center;" data-add="1">
+                            + Agregar a mi lista
+                            </button>
+                        </div>
+                    </article>
+                    <article class="tarjeta-vidriada tarjeta-servicio">
+                        <div>
+                            <img src="https://res.cloudinary.com/mmbpilyu/image/upload/v1796490193/corte.avif" alt="corte" />
+                            <h3>Corte Estilizado</h3>
+                            <p style="font-size: 0.84rem; color: var(--texto-atenuado); margin-top: 0.3rem;">Asesoramiento de imagen, corte personalizado y terminación.</p>
+                        </div>
+                        <div>
+                        <div class="servicio-info">
+                            <span class="etiqueta etiqueta-tiempo">⏱ 30 min (1 mód.)</span>
+                            <span class="etiqueta etiqueta-precio">$15.000</span>
+                            </div>
+                            <button class="btn btn-outline" style="width: 100%; justify-content: center;" data-add="1">
+                            + Agregar a mi lista
+                            </button>
+                        </div>
+                    </article>
+                    <article class="tarjeta-vidriada tarjeta-servicio">
+                        <div>
+                            <img src="https://res.cloudinary.com/mmbpilyu/image/upload/v1796490193/corte.avif" alt="corte" />
+                            <h3>Corte Estilizado</h3>
+                            <p style="font-size: 0.84rem; color: var(--texto-atenuado); margin-top: 0.3rem;">Asesoramiento de imagen, corte personalizado y terminación.</p>
+                        </div>
+                        <div>
+                        <div class="servicio-info">
+                            <span class="etiqueta etiqueta-tiempo">⏱ 30 min (1 mód.)</span>
+                            <span class="etiqueta etiqueta-precio">$15.000</span>
+                            </div>
+                            <button class="btn btn-outline" style="width: 100%; justify-content: center;" data-add="1">
+                            + Agregar a mi lista
+                            </button>
+                        </div>
+                    </article>
+                    
+                </div>
+            </section>
+            <section id="panel" class="panel tarjeta-vidriada" >
+                <h3>Tu Reserva de Turno</h3>
+                <p style="font-size: 0.84rem; color: var(--texto-atenuado);">
+                1. Agrega tus servicios. 2. Elige tu peluquera. 3. Selecciona día y horario disponible.
+                </p>
+
+                <ul class="estilo-listado" id="listaSolicitada">
+                    <li class="item-listado">
+                        <div>
+                        <strong>Corte Estilizado</strong>
+                        <div style="font-size: 0.78rem; color: var(--texto-atenuado);">30 min • $12.000</div>
+                        </div>
+                        <button class="btn btn-eliminar" style="padding: 0.25rem 0.55rem;" data-remove="codigo">✕</button>
+                    </li>
+                     <li class="item-listado">
+                        <div>
+                        <strong>Corte Estilizado</strong>
+                        <div style="font-size: 0.78rem; color: var(--texto-atenuado);">30 min • $12.000</div>
+                        </div>
+                        <button class="btn btn-eliminar" style="padding: 0.25rem 0.55rem;" data-eliminar="codigo">✕</button>
+                    </li>
+                </ul>
+
+                <div class="sumario">
+                <span>Duración: <span id="duracionTotal">0</span> min</span>
+                <span>Total: $<span id="precioTotal">0</span></span>
+                </div>
+
+                <!-- Paso 1: Elegir Peluquera (hasta 5) -->
+                <div class="form-grupo" style="margin-top: 1.1rem;">
+                <label>Elige tu peluquera:</label>
+                <div class="selector-estilistas" id="contenedorEstilistas">
+                    <!-- <span style="font-size: 0.82rem; color: var(--texto-atenuado);">Cargando profesionales...</span> -->
+                    <button type="button" class="estilista-btn activo">
+                        <img src="/imagenes/avatar-1.avif" alt="Sofia" />
+                        <strong>Sofía Martinez</strong>
+                        <span>Cortes & Estilismo</span>
+                    </button>
+                     <button type="button" class="estilista-btn ">
+                        <img src="/imagenes/avatar-2.avif" alt="Sofia" />
+                        <strong>Sofía Martinez</strong>
+                        <span>Cortes & Estilismo</span>
+                    </button>
+                     <button type="button" class="estilista-btn ">
+                        <img src="/imagenes/avatar-3.avif" alt="Sofia" />
+                        <strong>Sofía Martinez</strong>
+                        <span>Cortes & Estilismo</span>
+                    </button>
+                </div>
+                </div>
+
+                <!-- Paso 2: Botones de Fecha (Hoy, Mañana, En 2 días) -->
+                <div class="form-grupo">
+                <label>Selecciona el día:</label>
+                <div class="fecha-buttons-grid" id="fechaButtonsContenedor">
+                     <button type="button" class="fecha-btn activo">
+                        <span class="etiqueta-dia">Hoy</span>
+                        <span class="dia-mes">02/12</span>
+                    </button>
+                    <button type="button" class="fecha-btn ">
+                        <span class="etiqueta-dia">Mañana</span>
+                        <span class="dia-mes">03/12</span>
+                    </button>
+                    <button type="button" class="fecha-btn ">
+                        <span class="etiqueta-dia">En 2 días</span>
+                        <span class="dia-mes">04/12</span>
+                    </button>
+                </div>
+                </div>
+
+                <!-- Paso 3: Botones de Horarios Disponibles -->
+                <div class="form-grupo">
+                <label>Horarios disponibles:</label>
+                <div class="hora-buttons-grid" id="horaButtonsContenedor">
+                    <!-- <span style="font-size: 0.82rem; color: var(--texto-atenuado); grid-column: 1 / -1;">Cargando horarios...</span> -->
+                    <button type="button" class="hora-btn activo" data-horario="2">
+                            12:30 hs
+                    </button>
+                     <button type="button" class="hora-btn" data-horario="3">
+                            13:00 hs
+                    </button>
+                     <button type="button" class="hora-btn" data-horario="4">
+                            13:30 hs
+                    </button>
+                    <button type="button" class="hora-btn" data-horario="3">
+                            13:00 hs
+                    </button>
+                     <button type="button" class="hora-btn" data-horario="4">
+                            13:30 hs
+                    </button>
+                    <button type="button" class="hora-btn" data-horario="3">
+                            13:00 hs
+                    </button>
+                     <button type="button" class="hora-btn" data-horario="4">
+                            13:30 hs
+                    </button>
+                </div>
+                </div>
+
+                <button class="btn btn-primario" style="width: 100%; justify-content: center; margin-top: 0.5rem;" id="btnEnviarReserva">
+                Confirmar Solicitud de Turno
+                </button>
+            </section>
+
+        </div>
+
+        <!-- En el caso de que ya esté logueada y sea una usuaria -->
+        <section id="reservas" class="tarjeta-vidriada" style="margin-bottom: 1rem;">
+            <h2>Mis Turnos Registrados</h2>
+            <div class="contenedor-tabla">
+                <table>
+                <thead>
+                    <tr>
+                        <th>Peluquera</th>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Duración</th>
+                        <th>Servicios</th>
+                        <th>Total</th>
+                    <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody id="miTablaReservas">
+                     <tr>
+                        <td><strong>Sofía Martinez</strong></td>
+                        <td>02/12/26</td>
+                        <td><strong>12:30 hs</strong></td>
+                        <td>30 min</td>
+                        <td>Corte y Brushing</td>
+                        <td>$ 28.000</td>
+                        <td><span class="etiqueta status-confirmado">aprobado</span></td>
+                    </tr>
+                </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <footer class="contenedor">
+        <div class="tarjeta-vidriada sitio-footer">
+        <div class="footer-grid">
+            <div class="footer-marca">
+            <a href="/" class="logo">✦ Aurora Studio</a>
+            <p>
+                Corte contemporáneo, colorimetría avanzada y cuidado capilar personalizado en un espacio pensado para relajarte.
+            </p>
+            </div>
+
+            <div>
+            <h4>Horarios</h4>
+            <ul class="footer-lista">
+                <li><span>Mar – Vie:</span> <strong>09:00 – 20:00</strong></li>
+                <li><span>Sábados:</span> <strong>09:00 – 18:00</strong></li>
+                <li><span>Dom y Lun:</span> <strong>Cerrado</strong></li>
+            </ul>
+            </div>
+
+            <div>
+            <h4>Contacto y Ubicación</h4>
+            <ul class="footer-lista">
+                <li>📍 Nueva Córdoba, Córdoba</li>
+                <li>📞 +54 351 555-0194</li>
+                <li>✉️ hola@aurorastudio.com</li>
+            </ul>
+            </div>
+        </div>
+
+        <div class="footer-pie-pagina">
+            <span>© <span id="footerYear">2026</span> Aurora Studio. Todos los derechos reservados.</span>
+            <span class="footer-nota">Turnos online y atención personalizada</span>
+        </div>
+        </div>
+    </footer>
+
+
+    <!-- Fuera del flujo normal -->
+
+     <!-- Modal Completo de Autenticación (Login / Registro / Verificar Email / Olvidé Clave / Restablecer) -->
+      <dialog id="autenticacionDialog">
+            <div class="tarjeta-vidriada" style="background: #ffffff;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h3 id="tituloAutenticacion">Iniciar Sesión</h3>
+                    <button class="btn btn-outline" id="cerrarDialogoAutenticacion" style="padding: 0.3rem 0.65rem;">✕</button>
+                </div>
+
+                <p id="subtituloAutenticacion" style="font-size: 0.83rem; color: var(--texto-atenuado); margin-bottom: 0.9rem; display: none;"></p>
+
+                <form id="autenticacionForm">
+                    <div class="form-grupo" id="nameGrupo" style="display: none;">
+                    <label>Nombre completo</label>
+                    <input type="text" id="autenticacionNombre" placeholder="Ej. Laura Gómez" />
+                    </div>
+
+                    <div class="form-grupo" id="phoneGrupo" style="display: none;">
+                    <label>Teléfono / WhatsApp (opcional)</label>
+                    <input type="tel" id="autenticacionTelefono" placeholder="Ej. 351 1234567" />
+                    </div>
+
+                    <div class="form-grupo" id="emailGrupo">
+                    <label>Correo electrónico</label>
+                    <input type="email" id="autenticacionEmail" required placeholder="tu@email.com" />
+                    </div>
+
+                    <div class="form-grupo" id="codigoGrupo" style="display: none;">
+                    <label>Código de 6 dígitos (enviado por correo)</label>
+                    <input type="text" id="autenticacionCodigo" maxlength="6" placeholder="123456" />
+                    </div>
+
+                    <div class="form-grupo" id="passwordGrupo">
+                    <label id="passwordLabel">Contraseña</label>
+                    <input type="password" id="autenticacionPassword" placeholder="Mínimo 6 caracteres" />
+                    </div>
+
+                    <button type="submit" class="btn btn-primario" style="width: 100%; justify-content: center;" id="autenticacionSubmitBtn">
+                    Entrar
+                    </button>
+                </form>
+
+                <div class="auth-links" id="authLinksContainer"></div>
+            </div>
+      </dialog>
+
+    <!-- Modal Modificar Clave (Usuario autenticado) -->
+     <dialog id="cambiarContrasenaDialog">
+            <div class="tarjeta-vidriada" style="background: #ffffff;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h3>Modificar Contraseña</h3>
+                    <button class="btn btn-outline" id="closeChangePassDialog" style="padding: 0.3rem 0.65rem;">✕</button>
+                </div>
+
+                <form id="cambiarContrasenaForm">
+                    <div class="form-grupo">
+                    <label>Contraseña actual</label>
+                    <input type="password" id="actualContrasena" required placeholder="••••••••" />
+                    </div>
+                    <div class="form-grupo">
+                    <label>Nueva contraseña</label>
+                    <input type="password" id="nuevaContrasena" required minlength="6" placeholder="Mínimo 6 caracteres" />
+                    </div>
+                    <div class="form-grupo">
+                    <label>Confirmar nueva contraseña</label>
+                    <input type="password" id="confirmarNuevaContrasena" required minlength="6" placeholder="Repite la nueva clave" />
+                    </div>
+                    <button type="submit" class="btn btn-primario" style="width: 100%; justify-content: center;">
+                    Actualizar Contraseña
+                    </button>
+                </form>
+            </div>
+     </dialog>
+
+     <!-- Mensajes -->
+      <div class="toast"></div>
+    <script type="module" src="/js/public.js"></script>
+</body>
+</html>

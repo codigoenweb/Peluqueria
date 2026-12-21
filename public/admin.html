@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Administrador | Aurora Studio</title>
+  <link rel="stylesheet" href="/css/estilos.css" />
+</head>
+<body>
+  <div class="aurora-bg">
+    <div class="aurora-burbuja burbuja-1"></div>
+    <div class="aurora-burbuja burbuja-2"></div>
+  </div>
+
+  <header class="contenedor">
+    <nav class="tarjeta-vidriada">
+      <a href="/" class="logo">✦ Aurora Studio — Administración</a>
+      <div class="nav-acciones">
+        <button class="btn btn-outline" id="btnAbrirCambiarContrasena">Cambiar Clave</button>
+        <a href="/" class="btn btn-outline">Ver Vista Pública</a>
+        <button class="btn btn-eliminar" id="btnLogout">Cerrar Sesión</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="contenedor" style="margin-top: 1rem;">
+    <!-- Gestión de Peluqueras (Máximo 5) -->
+    <section class="tarjeta-vidriada" style="margin-bottom: 2rem;">
+      <h3>0. Equipo de Peluqueras (Máximo 5 profesionales)</h3>
+      <p style="font-size: 0.85rem; color: var(--texto-atenuado); margin-bottom: 1rem;">
+        Cada peluquera posee su propia agenda y turnos individualizados.
+      </p>
+      <form id="estilistaForm" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.85rem; align-items: end;">
+        <div class="form-grupo" style="margin: 0;">
+          <label>Nombre de la peluquera</label>
+          <input type="text" id="estNombre" required placeholder="Ej. Lucía Fernández" />
+        </div>
+        <div class="form-grupo" style="margin: 0;">
+          <label>Especialidad</label>
+          <input type="text" id="estEspecialidad" placeholder="Ej. Colorimetría y Alisados" />
+        </div>
+        <div class="form-grupo" style="margin: 0;">
+          <label>URL Foto (opcional)</label>
+          <input type="url" id="estAvatar" placeholder="https://..." />
+        </div>
+         <button type="submit" class="btn btn-primario" id="btnAgregarEstilista">+ Agregar</button>
+
+      </form>
+
+      <ul class="estilo-listado" id="adminListadoEstilistas" style="margin-top: 1rem;"></ul>
+    </section>
+
+    <div class="admin-grid">
+      <!-- 1. Crear Servicios -->
+      <section class="tarjeta-vidriada">
+        <h3>1. Crear Nuevo Servicio</h3>
+        <form id="servicioForm" style="margin-top: 1rem;">
+          <div class="form-grupo">
+            <label>Nombre del servicio</label>
+            <input type="text" id="srvNombre" required placeholder="Ej. Balayage + Nutrición" />
+          </div>
+          <div class="form-grupo">
+            <label>Descripción breve</label>
+            <input type="text" id="srvDesc" placeholder="Detalles del tratamiento..." />
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+            <div class="form-grupo">
+              <label>Precio ($)</label>
+              <input type="number" id="srvPrecio" required min="1" placeholder="25000" />
+            </div>
+            <div class="form-grupo">
+              <label>Módulos (de 30 min)</label>
+              <input type="number" id="srvModulos" required min="1" max="10" value="1" />
+            </div>
+          </div>
+          <div class="form-grupo">
+            <label>URL de Foto (opcional)</label>
+            <input type="url" id="srvImagen" placeholder="https://..." />
+          </div>
+          <button type="submit" class="btn btn-primario">Guardar Servicio</button>
+        </form>
+
+        <h4 style="margin-top: 1.5rem;">Servicios Activos</h4>
+        <ul class="estilo-listado" id="adminServicesList"></ul>
+      </section>
+
+      <!-- 2. Generar Horarios por Peluquera -->
+      <section class="tarjeta-vidriada">
+        <h3>2. Habilitar Horarios por Peluquera</h3>
+        <p style="font-size: 0.85rem; color: var(--texto-atenuado); margin-bottom: 1rem;">
+          Genera bloques de 30 minutos individualizados para la profesional elegida.
+        </p>
+        <form id="agendaFormulario">
+          <div class="form-grupo">
+            <label>Peluquera</label>
+            <select id="agendaEstilista" required></select>
+          </div>
+          <div class="form-grupo">
+            <label>Fecha</label>
+            <input type="date" id="agendaFecha" required />
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+            <div class="form-grupo">
+              <label>Hora Apertura</label>
+              <input type="time" id="agendaInicio" required value="09:00" />
+            </div>
+            <div class="form-grupo">
+              <label>Hora Cierre</label>
+              <input type="time" id="agendaFin" required value="18:00" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primario">Generar Módulos de 30 min</button>
+        </form>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1.4rem; margin-bottom: 0.5rem;">
+          <h4>Módulos Creados</h4>
+          <select id="filtrarFranjasHorariasEstilista" style="width: auto; padding: 0.35rem 0.6rem; font-size: 0.82rem;"></select>
+        </div>
+        <div class="horarios-franjas-contenedor" id="contenedorFranjas"></div>
+      </section>
+    </div>
+
+    <!-- 3. Asignar Turno Manualmente -->
+    <section class="tarjeta-vidriada" style="margin-bottom: 2rem;">
+      <h3>3. Crear Turno Manual (Presencial / Telefónico)</h3>
+      <form id="reservaManualForm" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; align-items: end; margin-top: 1rem;">
+        <div class="form-grupo" style="margin: 0;">
+          <label>Nombre del Cliente</label>
+          <input type="text" id="clienteManual" required placeholder="Ej. Martín Pérez" />
+        </div>
+        <div class="form-grupo" style="margin: 0;">
+          <label>Servicio</label>
+          <select id="servicioIndividual" required></select>
+        </div>
+        <div class="form-grupo" style="margin: 0;">
+          <label>Peluquera y Horario Disponible</label>
+          <select id="horariosIndividuales" required></select>
+        </div>
+        <button type="submit" class="btn btn-primario">Agendar Turno</button>
+      </form>
+    </section>
+
+    <!-- 4. Gestión General de Turnos -->
+    <section class="tarjeta-vidriada" style="margin-bottom: 3rem;">
+      <h3>4. Todos los Turnos Registrados</h3>
+      <div class="contenedor-tabla">
+        <table>
+          <thead>
+            <tr>
+              <th>Cliente</th>
+              <th>Peluquera</th>
+              <th>Fecha y Hora</th>
+              <th>Duración</th>
+              <th>Servicios</th>
+              <th>Total</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tablaReservas"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Modificar Clave -->
+  <dialog id="dialogoCambiarContrasena">
+    <div class="tarjeta-vidriada" style="background: #ffffff;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h3>Modificar Contraseña</h3>
+        <button class="btn btn-outline" id="cerrardialogoCambiarContrasena" style="padding: 0.3rem 0.65rem;">✕</button>
+      </div>
+      <form id="cambiarContrasenaForm">
+        <div class="form-grupo">
+          <label>Contraseña actual</label>
+          <input type="password" id="actualContrasena" required />
+        </div>
+        <div class="form-grupo">
+          <label>Nueva contraseña</label>
+          <input type="password" id="nuevaContrasena" required minlength="6" />
+        </div>
+        <button type="submit" class="btn btn-primario" style="width: 100%; justify-content: center;">
+          Guardar Nueva Clave
+        </button>
+      </form>
+    </div>
+  </dialog>
+
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>
