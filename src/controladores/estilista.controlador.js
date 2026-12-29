@@ -1,5 +1,3 @@
-
-
 import Estilista from '../modelos/estilista.modelo.js';
 import FranjaHoraria from '../modelos/franjasHoraria.modelo.js';
 import { AppError } from '../utilidades/AppError.js';

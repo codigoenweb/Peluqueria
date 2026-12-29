@@ -117,6 +117,10 @@ const cargarEstilistas = async () => {
 
 
 
+
+
+
+
 document.getElementById('estilistaForm').onsubmit = async (e) => {
   e.preventDefault();
 
@@ -126,11 +130,8 @@ document.getElementById('estilistaForm').onsubmit = async (e) => {
   btn.disabled = true;
   btn.textContent = 'Guardando...';
 
-
-
   try {
 
-  
     const avatarValidado = await validarImagenUrl(
       document.getElementById('estAvatar').value,
       AVATAR_POR_DEFECTO
@@ -169,6 +170,16 @@ document.getElementById('estilistaForm').onsubmit = async (e) => {
     btn.disabled = false;
   }
 };
+
+
+
+
+
+
+
+
+
+
 
 // 1. Servicios
 const cargarServicios = async () => {
